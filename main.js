@@ -1,4 +1,11 @@
 import { rank } from './search.js'
+import { createField } from './field.js'
+
+// split the name into letters for the staggered entrance (h1 keeps its aria-label)
+let li = 0
+document.querySelectorAll('.name > span').forEach(s => {
+  s.replaceChildren(...[...s.textContent].map(ch => Object.assign(document.createElement('i'), { textContent: ch, style: `--n:${li++}` })))
+})
 
 const chunks = [...document.querySelectorAll('[data-chunk]')]
 const docs = chunks.map(el => ({ id: el.id, text: [...el.querySelectorAll('.when,h3,p,li')].map(n => n.textContent).join(' ') + ' ' + (el.dataset.tags || '') }))
@@ -7,9 +14,11 @@ const form = document.querySelector('.ask')
 const input = form.q
 const list = form.querySelector('.results')
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const field = createField(document.querySelector('.space'), chunks, input)
 
 function run(q) {
   const res = rank(q, docs, 4)
+  field.set(res)
   const ids = new Set(res.map(r => r.id))
   chunks.forEach(el => el.classList.toggle('hit', ids.has(el.id)))
   list.replaceChildren(...res.map((r, i) => {
