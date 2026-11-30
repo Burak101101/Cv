@@ -21,7 +21,7 @@ export function createField(canvas, chunks, input) {
 
   function readColors() {
     const s = getComputedStyle(document.documentElement)
-    for (const k of ['ink', 'muted', 'cobalt', 'line', 'paper']) color[k] = s.getPropertyValue(`--${k}`).trim()
+    for (const k of ['text', 'muted', 'accent', 'mint']) color[k] = s.getPropertyValue(`--${k}`).trim()
   }
 
   function resize() {
@@ -33,9 +33,9 @@ export function createField(canvas, chunks, input) {
     const ir = input.getBoundingClientRect()
     const right = ir.right - r.left
     beside = !narrow && w - right > 260
-    Q = beside ? [right + 130, ir.top - r.top + ir.height / 2] : [w * .82, h * (narrow ? .1 : .3)]
+    Q = beside ? [right + 130, ir.top - r.top + ir.height / 2] : narrow ? [w * .86, h * .06] : [w * .82, h * .3]
     // fan matches into empty space: up-right beside the input, leftward from the top-right corner
-    fan = beside ? -.45 : narrow ? 2.2 : Math.PI + .3
+    fan = beside ? -.45 : Math.PI + (narrow ? .15 : .3)
     if (still) frame(0, 1)
   }
 
@@ -88,7 +88,7 @@ export function createField(canvas, chunks, input) {
     }
 
     // query wires
-    ctx.strokeStyle = color.cobalt; ctx.lineWidth = 1.5
+    ctx.strokeStyle = color.accent; ctx.lineWidth = 1.5
     for (const n of nodes) if (n.m > .01) {
       ctx.globalAlpha = n.m
       ctx.setLineDash([4, 5]); ctx.lineDashOffset = -t * .02
@@ -97,15 +97,15 @@ export function createField(canvas, chunks, input) {
     ctx.setLineDash([])
 
     // chunk nodes + labels
-    ctx.font = '500 13px "Instrument Sans", system-ui, sans-serif'
+    ctx.font = '500 13px "Geist", system-ui, sans-serif'
     ctx.textBaseline = 'middle'
     for (const n of nodes) {
       ctx.globalAlpha = .45 + .55 * n.m
-      ctx.fillStyle = n.m > .5 ? color.cobalt : color.ink
+      ctx.fillStyle = n.m > .5 ? color.mint : color.text
       ctx.beginPath(); ctx.arc(n.x, n.y, 2.5 + 3 * n.m, 0, 7); ctx.fill()
       if (n.m > .05 && !narrow) {
         ctx.globalAlpha = n.m
-        ctx.fillStyle = color.ink
+        ctx.fillStyle = color.text
         const tw = ctx.measureText(n.label).width
         // label on the side facing away from the query point, flipped if it would leave the canvas
         let left = n.x < Q[0] - 5
@@ -117,11 +117,11 @@ export function createField(canvas, chunks, input) {
     }
 
     // query point, pulsing while it has results
-    ctx.globalAlpha = 1; ctx.fillStyle = color.ink
+    ctx.globalAlpha = 1; ctx.fillStyle = color.text
     ctx.beginPath(); ctx.arc(Q[0], Q[1], 6, 0, 7); ctx.fill()
     if (k && !still) {
       const p = (t % 1800) / 1800
-      ctx.globalAlpha = 1 - p; ctx.strokeStyle = color.cobalt
+      ctx.globalAlpha = 1 - p; ctx.strokeStyle = color.accent
       ctx.beginPath(); ctx.arc(Q[0], Q[1], 6 + p * 28, 0, 7); ctx.stroke()
     }
     ctx.globalAlpha = 1
