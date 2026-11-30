@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burak Bülbül, Software Developer</title>
+<meta name="description" content="Burak Bülbül is a software developer in Konya building applied AI: RAG agents, computer vision and data tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work history</a>
+
+<header class="hero">
+  <div class="hero-top">
+    <h1 class="name" aria-label="Burak Bülbül"><span>Burak</span><span>Bülbül</span></h1>
+    <nav class="links" aria-label="Contact">
+      <a href="https://github.com/Burak101101">GitHub</a>
+      <a href="https://linkedin.com/in/burakbulbul1">LinkedIn</a>
+      <a href="mailto:burak.bulbul001@gmail.com">Email</a>
+    </nav>
+  </div>
+  <p class="lede">Software developer at Autodidactic Tech. I build things that put language models and computer vision to work: RAG agents, recognition systems and data tools.</p>
+
+  <form class="ask" role="search" autocomplete="off">
+    <label for="q">Ask this page what I've worked on</label>
+    <div class="field">
+      <input id="q" name="q" type="search" placeholder="e.g. computer vision, Docker, FastAPI" spellcheck="false">
+    </div>
+    <div class="chips" aria-label="Example questions">
+      <button type="button">RAG</button>
+      <button type="button">Computer vision</button>
+      <button type="button">Django</button>
+      <button type="button">Docker</button>
+      <button type="button">Spring Boot</button>
+    </div>
+    <ol class="results" aria-live="polite"></ol>
+  </form>
+</header>
+
+<main>
+  <section class="block" id="work" aria-labelledby="h-work">
+    <h2 id="h-work">Experience</h2>
+    <article class="item" id="exp-dev" data-chunk data-tags="python ai backend team">
+      <p class="when">2025 – now</p>
+      <div><h3>Software Developer, Autodidactic Tech.</h3>
+      <p>Developing software solutions and applied features in collaborative workflows.</p></div>
+    </article>
+    <article class="item" id="exp-ai" data-chunk data-tags="computer vision opencv deep learning">
+      <p class="when">2024 – 2025</p>
+      <div><h3>AI Intern, Autodidactic Tech. (remote)</h3>
+      <p>Worked on a Python-based face recognition and tracking project.</p></div>
+    </article>
+    <article class="item" id="exp-aa" data-chunk data-tags="java backend rest">
+      <p class="when">2023</p>
+      <div><h3>Software Intern, Anadolu Agency</h3>
+      <p>Built a CRUD web application with Spring Boot and containerized it with Docker.</p></div>
+    </article>
+  </section>
+
+  <section class="block" id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+    <article class="item" id="p-bank" data-chunk data-tags="llm agent python chatbot">
+      <p class="when">In progress</p>
+      <div><h3>AI Banking Assistant</h3>
+      <p>An agentic RAG assistant that answers questions about credit card agreements, such as fees and interest terms, and carries out actions through tool calling.</p>
+      <ul class="stack"><li>LangChain</li><li>LangGraph</li><li>ChromaDB</li><li>FastAPI</li><li>Streamlit</li></ul></div>
+    </article>
+    <article class="item" id="p-senti" data-chunk data-tags="nlp llm python web">
+      <p class="when"></p>
+      <div><h3>Sentiment Tool</h3>
+      <p>A Django app that pulls Reddit discussions on a topic, scores sentiment with Hugging Face models and writes reports with Gemini.</p>
+      <ul class="stack"><li>Django</li><li>Hugging Face</li><li>Reddit API</li><li>Gemini</li></ul></div>
+    </article>
+    <article class="item" id="p-face" data-chunk data-tags="computer vision python opencv">
+      <p class="when"></p>
+      <div><h3>Face Recognition</h3>
+      <p>Computer vision and personnel tracking for security and monitoring workflows.</p>
+      <ul class="stack"><li>Python</li><li>Computer vision</li></ul></div>
+    </article>
+    <article class="item" id="p-crm" data-chunk data-tags="web business">
+      <p class="when"></p>
+      <div><h3>CRM System</h3>
+      <p>Lead tracking, campaign workflows, income and expense tracking, with AI-assisted recommendations.</p></div>
+    </article>
+    <article class="item" id="p-other" data-chunk data-tags="mobile hardware iot web database">
+      <p class="when"></p>
+      <div><h3>Smaller builds</h3>
+      <p>A graduate education database (Flask, MySQL), the Lezzet Yolcusu food app (Firebase) and a Bluetooth-controlled Arduino flood control system.</p></div>
+    </article>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <article class="item" id="s-web" data-chunk>
+      <p class="when">Programming &amp; web</p>
+      <div><h3 class="sr">Programming and web</h3><ul class="stack"><li>Python</li><li>Django</li><li>Flask</li><li>FastAPI</li><li>Streamlit</li><li>Spring Boot</li><li>REST APIs</li></ul></div>
+    </article>
+    <article class="item" id="s-ai" data-chunk data-tags="llm machine learning">
+      <p class="when">Data &amp; AI</p>
+      <div><h3 class="sr">Data and AI</h3><ul class="stack"><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>ChromaDB</li><li>Hugging Face Transformers</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li></ul></div>
+    </article>
+    <article class="item" id="s-tools" data-chunk data-tags="devops database">
+      <p class="when">Tools &amp; cloud</p>
+      <div><h3 class="sr">Tools and cloud</h3><ul class="stack"><li>Docker</li><li>Git</li><li>Linux</li><li>AWS</li><li>MySQL</li><li>PostgreSQL</li><li>Firebase</li><li>Supabase</li></ul></div>
+    </article>
+  </section>
+
+  <section class="block" id="education" aria-labelledby="h-edu">
+    <h2 id="h-edu">Education &amp; certificates</h2>
+    <article class="item" id="e-uni" data-chunk data-tags="university degree">
+      <p class="when">2021 – 2025</p>
+      <div><h3>B.Sc. Computer Engineering, KTO Karatay University</h3>
+      <p>GPA 3.58 / 4.00, Konya</p></div>
+    </article>
+    <article class="item" id="c-turkcell" data-chunk data-tags="certificate">
+      <p class="when">2024</p>
+      <div><h3>Data Literacy; Machine Learning 201 &amp; 301</h3><p>Turkcell Geleceği Yazanlar</p></div>
+    </article>
+    <article class="item" id="c-aws" data-chunk data-tags="certificate cloud">
+      <p class="when">2024</p>
+      <div><h3>AWS</h3><p>BTK Akademi</p></div>
+    </article>
+    <article class="item" id="c-genai" data-chunk data-tags="certificate llm">
+      <p class="when">2024</p>
+      <div><h3>Google Generative AI</h3><p>Coursera</p></div>
+    </article>
+    <article class="item" id="c-devfest" data-chunk data-tags="certificate">
+      <p class="when">2022</p>
+      <div><h3>Google DevFest '22</h3><p>Google Developer Groups Konya</p></div>
+    </article>
+    <article class="item" id="l-lang" data-chunk data-tags="language">
+      <p class="when">Languages</p>
+      <div><h3>Turkish, native. English, B2</h3><p>TOEFL iBT 80</p></div>
+    </article>
+  </section>
+</main>
+
+<footer class="block contact" id="contact">
+  <h2>Contact</h2>
+  <div>
+    <p class="big"><a href="mailto:burak.bulbul001@gmail.com">burak.bulbul001@gmail.com</a></p>
+    <p>Based in Konya, Türkiye. Open to software and applied AI roles.</p>
+  </div>
+</footer>
+</body>
+</html>

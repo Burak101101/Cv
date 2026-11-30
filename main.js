@@ -1,0 +1,53 @@
+import { rank } from './search.js'
+
+const chunks = [...document.querySelectorAll('[data-chunk]')]
+const docs = chunks.map(el => ({ id: el.id, text: [...el.querySelectorAll('.when,h3,p,li')].map(n => n.textContent).join(' ') + ' ' + (el.dataset.tags || '') }))
+const title = id => document.getElementById(id).querySelector('h3').textContent
+const form = document.querySelector('.ask')
+const input = form.q
+const list = form.querySelector('.results')
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function run(q) {
+  const res = rank(q, docs, 4)
+  const ids = new Set(res.map(r => r.id))
+  chunks.forEach(el => el.classList.toggle('hit', ids.has(el.id)))
+  list.replaceChildren(...res.map((r, i) => {
+    const li = document.createElement('li')
+    li.style.setProperty('--s', r.score)
+    li.style.setProperty('--i', i)
+    const a = Object.assign(document.createElement('a'), { href: `#${r.id}`, textContent: title(r.id) })
+    const pct = Object.assign(document.createElement('span'), { className: 'pct', textContent: `${Math.round(r.score * 100)}% match` })
+    li.append(a, pct)
+    return li
+  }))
+  if (q.trim() && !res.length) {
+    const li = Object.assign(document.createElement('li'), { className: 'none', textContent: 'Nothing on this page matches that. Try a tool or a topic, like Python or vision.' })
+    list.append(li)
+  }
+}
+
+input.addEventListener('input', () => run(input.value))
+form.addEventListener('submit', e => { e.preventDefault(); list.querySelector('a')?.click() })
+form.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+  typing = false
+  input.value = b.textContent
+  run(input.value)
+}))
+
+// The one orchestrated moment: on load, type a sample question and retrieve.
+let typing = !still
+const sample = 'Which projects use RAG?'
+input.addEventListener('focus', () => { typing = false })
+if (typing) {
+  let n = 0
+  setTimeout(function tick() {
+    if (!typing) return
+    input.value = sample.slice(0, ++n)
+    run(input.value)
+    if (n < sample.length) setTimeout(tick, 55 + Math.random() * 60)
+  }, 900)
+} else {
+  input.value = sample
+  run(sample)
+}
