@@ -235,6 +235,12 @@ h3 { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--mint); animation: pulse 2s infinite; }
 
 .stack { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 1.1rem 0 0; }
+.full { grid-column: 1 / -1; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) / 2); border: 1px solid var(--border); }
+.shots figcaption { margin-top: .5rem; color: var(--muted); font-size: .8rem; }
+
 .stack li { padding: .25rem .7rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: .8rem; }
 
 /* ---------- contact ---------- */
@@ -268,6 +274,7 @@ h3 { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
   .nav-in { justify-content: space-between; }
   .bento, .grid3 { grid-template-columns: 1fr; }
   .big { grid-column: auto; padding: 1.6rem; }
+  .shots { grid-template-columns: 1fr; }
   .space { opacity: .55; }
   .ask { padding: 1rem; }
 }
